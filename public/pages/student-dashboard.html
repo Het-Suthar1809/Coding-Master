@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard - Coding Master</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!-- NAVIGATION -->
+  <header>
+    <div class="navbar">
+      <a href="/" class="logo">💻 Coding Master</a>
+      <nav class="nav-menu" id="navMenu">
+        <li><a href="#" onclick="loadSection('home')">Home</a></li>
+        <li><a href="#" onclick="loadSection('tutorials')">Tutorials</a></li>
+        <li><a href="#" onclick="loadSection('questions')">Practice</a></li>
+        <li><a href="#" onclick="loadSection('quizzes')">Quizzes</a></li>
+        <li><a href="#" onclick="loadSection('certificates')">My Certificates</a></li>
+      </nav>
+      <button class="nav-toggle" onclick="toggleNavMenu()" aria-label="Toggle menu">☰</button>
+      <div class="user-menu" id="userMenu"></div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="container">
+    <div class="dashboard-container">
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <h3 style="margin-bottom: 1rem;">Menu</h3>
+        <ul class="sidebar-menu">
+          <li><a href="#" onclick="loadSection('home')" class="active">📊 Dashboard</a></li>
+          <li><a href="#" onclick="loadSection('tutorials')">📚 Tutorials</a></li>
+          <li><a href="#" onclick="loadSection('questions')">✍️ Practice Questions</a></li>
+          <li><a href="#" onclick="loadSection('quizzes')">🎯 Quizzes</a></li>
+          <li><a href="#" onclick="loadSection('certificates')">🏆 My Certificates</a></li>
+          <li><a href="#" onclick="handleLogout()" style="color: #dc2626;">🚪 Logout</a></li>
+        </ul>
+      </aside>
+
+      <!-- MAIN CONTENT AREA -->
+      <section class="main-content">
+        <!-- ALERT CONTAINER -->
+        <div id="alertContainer"></div>
+
+        <!-- HOME SECTION -->
+        <div id="homeSection" class="section" style="display: block;">
+          <div class="page-header">
+            <h1>Welcome to Your Dashboard</h1>
+            <p>Continue your learning journey</p>
+          </div>
+
+          <div class="grid grid-4">
+            <div class="stat-card">
+              <div class="stat-number" id="tutorialsCount">0</div>
+              <div class="stat-label">Tutorials Enrolled</div>
+            </div>
+            <div class="stat-card success">
+              <div class="stat-number" id="questionsAttempted">0</div>
+              <div class="stat-label">Questions Attempted</div>
+            </div>
+            <div class="stat-card warning">
+              <div class="stat-number" id="quizzesAttempted">0</div>
+              <div class="stat-label">Quizzes Completed</div>
+            </div>
+            <div class="stat-card danger">
+              <div class="stat-number" id="certificatesEarned">0</div>
+              <div class="stat-label">Certificates Earned</div>
+            </div>
+          </div>
+
+          <h2 style="margin-top: 2rem; margin-bottom: 1rem;">Recent Activities</h2>
+          <div id="recentActivities" class="grid grid-2">
+            <!-- Will be populated by JavaScript -->
+          </div>
+        </div>
+
+        <!-- TUTORIALS SECTION -->
+        <div id="tutorialsSection" class="section" style="display: none;">
+          <div class="page-header">
+            <h1>📚 Tutorial Videos</h1>
+            <p>Learn from comprehensive video tutorials</p>
+          </div>
+
+          <div style="margin-bottom: 2rem;">
+            <input type="text" id="tutorialSearch" placeholder="Search tutorials..." 
+                   style="width: 300px; padding: 0.75rem; border: 2px solid #e2e8f0; border-radius: 0.5rem;"
+                   onkeyup="filterTutorials()">
+            
+            <select id="categoryFilter" onchange="filterTutorials()" 
+                    style="margin-left: 1rem; padding: 0.75rem; border: 2px solid #e2e8f0; border-radius: 0.5rem;">
+              <option value="">All Categories</option>
+              <option value="HTML">HTML</option>
+              <option value="CSS">CSS</option>
+              <option value="JavaScript">JavaScript</option>
+              <option value="React">React</option>
+              <option value="Node.js">Node.js</option>
+              <option value="MongoDB">MongoDB</option>
+            </select>
+          </div>
+
+          <div id="tutorialsList" class="grid grid-3">
+            <!-- Tutorials will be loaded here -->
+            <p>Loading tutorials...</p>
+          </div>
+        </div>
+
+        <!-- QUESTIONS SECTION -->
+        <div id="questionsSection" class="section" style="display: none;">
+          <div class="page-header">
+            <h1>✍️ Practice Questions</h1>
+            <p>Strengthen your coding skills with practice</p>
+          </div>
+
+          <div style="margin-bottom: 2rem;">
+            <select id="questionCategory" onchange="loadQuestions()" 
+                    style="padding: 0.75rem; border: 2px solid #e2e8f0; border-radius: 0.5rem;">
+              <option value="">All Categories</option>
+              <option value="HTML">HTML</option>
+              <option value="CSS">CSS</option>
+              <option value="JavaScript">JavaScript</option>
+              <option value="React">React</option>
+              <option value="Node.js">Node.js</option>
+              <option value="MongoDB">MongoDB</option>
+            </select>
+
+            <select id="questionDifficulty" onchange="loadQuestions()" 
+                    style="margin-left: 1rem; padding: 0.75rem; border: 2px solid #e2e8f0; border-radius: 0.5rem;">
+              <option value="">All Difficulties</option>
+              <option value="Easy">Easy</option>
+              <option value="Medium">Medium</option>
+              <option value="Hard">Hard</option>
+            </select>
+          </div>
+
+          <div id="questionsList" class="grid grid-2">
+            <!-- Questions will be loaded here -->
+            <p>Loading questions...</p>
+          </div>
+        </div>
+
+        <!-- QUIZZES SECTION -->
+        <div id="quizzesSection" class="section" style="display: none;">
+          <div class="page-header">
+            <h1>🎯 Available Quizzes</h1>
+            <p>Test your knowledge and earn certificates</p>
+          </div>
+
+          <div id="quizzesList" class="grid grid-2">
+            <!-- Quizzes will be loaded here -->
+            <p>Loading quizzes...</p>
+          </div>
+        </div>
+
+        <!-- CERTIFICATES SECTION -->
+        <div id="certificatesSection" class="section" style="display: none;">
+          <div class="page-header">
+            <h1>🏆 My Certificates</h1>
+            <p>View your earned certificates</p>
+          </div>
+
+          <div id="certificatesList">
+            <!-- Certificates will be loaded here -->
+            <p>Loading certificates...</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- QUIZ MODAL -->
+  <div id="quizModal" class="modal">
+    <div class="modal-content" style="max-width: 700px;">
+      <div class="modal-header">
+        <h2 id="quizTitle"></h2>
+        <button class="modal-close" onclick="closeQuizModal()">×</button>
+      </div>
+      <div class="quiz-container" id="quizContent">
+        <!-- Quiz content will be loaded here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION DETAIL MODAL -->
+  <div id="questionModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="questionTitle"></h2>
+        <button class="modal-close" onclick="closeQuestionModal()">×</button>
+      </div>
+      <div id="questionDetail">
+        <!-- Question detail will be loaded here -->
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/student-dashboard.js"></script>
+</body>
+</html>

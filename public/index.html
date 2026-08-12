@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coding Master - Learn & Practice</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!-- NAVIGATION -->
+  <header>
+    <div class="navbar">
+      <a href="/" class="logo">💻 Coding Master</a>
+      <nav class="nav-menu" id="navMenu">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#about">About</a></li>
+      </nav>
+      <button class="nav-toggle" onclick="toggleNavMenu()" aria-label="Toggle menu">☰</button>
+      <div class="user-menu" id="userMenu">
+        <!-- Will be populated by JavaScript -->
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main>
+    <!-- HERO SECTION -->
+    <div class="page-header">
+      <h1>Welcome to Coding Master</h1>
+      <p>Learn coding through tutorials, practice questions, and quizzes</p>
+    </div>
+
+    <div class="container">
+      <!-- AUTHENTICATION SECTION -->
+      <div id="authSection" style="display: block;">
+        <div style="text-align: center; margin-bottom: 2rem;">
+          <h2>Get Started</h2>
+          <p>Choose your role to login or create an account</p>
+        </div>
+
+        <div class="auth-grid">
+          <!-- STUDENT LOGIN -->
+          <div class="card">
+            <div class="card-header">
+              <h2>👤 Student Login</h2>
+            </div>
+            <div class="card-body">
+              <p>Access tutorials, practice questions, and take quizzes</p>
+            </div>
+            <div class="card-footer" style="justify-content: center;">
+              <button class="btn btn-primary" onclick="showLoginForm('student')">Login as Student</button>
+            </div>
+          </div>
+
+          <!-- TEACHER LOGIN -->
+          <div class="card">
+            <div class="card-header">
+              <h2>👨‍🏫 Teacher Login</h2>
+            </div>
+            <div class="card-body">
+              <p>Manage tutorials, questions, and track student progress</p>
+            </div>
+            <div class="card-footer" style="justify-content: center;">
+              <button class="btn btn-primary" onclick="showLoginForm('teacher')">Login as Teacher</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LOGIN FORM SECTION -->
+      <div id="loginSection" style="display: none;">
+        <div class="form-container">
+          <h2 id="loginTitle"></h2>
+          
+          <div id="alertContainer"></div>
+
+          <form id="loginForm" onsubmit="handleLogin(event)">
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email" required>
+            </div>
+
+            <div class="form-group">
+              <label for="password">Password</label>
+              <input type="password" id="password" name="password" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">Login</button>
+            <button type="button" class="btn btn-outline btn-block" onclick="showRegisterForm()">
+              Create New Account
+            </button>
+            <button type="button" class="btn btn-secondary btn-block" onclick="showAuthSection()">
+              Back
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- REGISTER FORM SECTION -->
+      <div id="registerSection" style="display: none;">
+        <div class="form-container">
+          <h2>Create New Account</h2>
+          
+          <div id="registerAlertContainer"></div>
+
+          <form id="registerForm" onsubmit="handleRegister(event)">
+            <div class="form-group">
+              <label for="fullName">Full Name</label>
+              <input type="text" id="fullName" name="fullName" required>
+            </div>
+
+            <div class="form-group">
+              <label for="regEmail">Email Address</label>
+              <input type="email" id="regEmail" name="email" required>
+            </div>
+
+            <div class="form-group">
+              <label for="regPassword">Password</label>
+              <input type="password" id="regPassword" name="password" required>
+            </div>
+
+            <div class="form-group">
+              <label for="confirmPassword">Confirm Password</label>
+              <input type="password" id="confirmPassword" name="confirmPassword" required>
+            </div>
+
+            <div class="form-group">
+              <label for="regRole">Role</label>
+              <select id="regRole" name="role" required>
+                <option value="">Select Role</option>
+                <option value="student">Student</option>
+                <option value="teacher">Teacher</option>
+              </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">Register</button>
+            <button type="button" class="btn btn-outline btn-block" onclick="showLoginForm()">
+              Back to Login
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- FEATURES SECTION -->
+      <section id="features" style="margin-top: 4rem;">
+        <h2 style="text-align: center; margin-bottom: 2rem;">Key Features</h2>
+        <div class="grid grid-3">
+          <div class="card">
+            <h3>📚 Tutorial Videos</h3>
+            <p>Access comprehensive tutorial videos on various coding topics</p>
+          </div>
+          <div class="card">
+            <h3>✍️ Practice Questions</h3>
+            <p>Solve practice questions to strengthen your coding skills</p>
+          </div>
+          <div class="card">
+            <h3>🎯 Quizzes</h3>
+            <p>Test your knowledge with interactive quizzes</p>
+          </div>
+          <div class="card">
+            <h3>🏆 Certificates</h3>
+            <p>Earn certificates upon successfully passing quizzes</p>
+          </div>
+          <div class="card">
+            <h3>👨‍🏫 Admin Control</h3>
+            <p>Teachers can manage content and track student progress</p>
+          </div>
+          <div class="card">
+            <h3>📊 Progress Tracking</h3>
+            <p>Monitor your learning progress and achievements</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT US SECTION -->
+      <section id="about" style="margin-top: 4rem;">
+        <h2 style="text-align: center; margin-bottom: 2rem;">About Us</h2>
+        <div class="card" style="max-width: 850px; margin: 0 auto; text-align: center;">
+          <p style="font-size: 1.05rem; line-height: 1.8; margin-bottom: 1rem;">
+            <strong>Coding Master</strong> is a comprehensive learning platform designed to help students learn coding
+            from scratch and master it step by step. Whether you are just starting out or looking to sharpen your
+            skills, Coding Master brings together everything you need — interactive <strong>video tutorials</strong>,
+            hands-on <strong>practice questions</strong>, and challenging <strong>quizzes</strong> — all in one place.
+          </p>
+          <p style="font-size: 1.05rem; line-height: 1.8; margin-bottom: 1rem;">
+            Students can learn at their own pace, test their knowledge, track their progress, and earn
+            <strong>certificates</strong> for their achievements. Teachers get powerful tools to create and manage
+            tutorials, questions, and quizzes, issue certificates, and monitor how their students are performing.
+          </p>
+          <p style="font-size: 1.05rem; line-height: 1.8;">
+            Our goal is simple: make coding education accessible, engaging, and rewarding for every learner.
+          </p>
+          <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid #e2e8f0;">
+            <h3 style="margin-bottom: 0.5rem;">👨‍💻 Developer</h3>
+            <p style="font-size: 1.1rem; font-weight: 600; color: var(--primary-color);">Patel Helly</p>
+            <p style="color: var(--text-light);">Creator &amp; Developer of Coding Master</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer style="background: white; padding: 2rem; text-align: center; border-top: 1px solid #e2e8f0; margin-top: 4rem;">
+    <p>&copy; 2024 Coding Master. All rights reserved.</p>
+    <p style="color: var(--text-light); margin-top: 0.5rem;">Built with ❤️ by Patel Helly</p>
+  </footer>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

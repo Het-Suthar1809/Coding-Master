@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher Dashboard - Coding Master</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!-- NAVIGATION -->
+  <header>
+    <div class="navbar">
+      <a href="/" class="logo">💻 Coding Master</a>
+      <nav class="nav-menu" id="navMenu">
+        <li><a href="#" onclick="loadSection('home')">Home</a></li>
+        <li><a href="#" onclick="loadSection('tutorials')">Manage Tutorials</a></li>
+        <li><a href="#" onclick="loadSection('questions')">Manage Questions</a></li>
+        <li><a href="#" onclick="loadSection('quizzes')">Manage Quizzes</a></li>
+        <li><a href="#" onclick="loadSection('certificates')">Certificates</a></li>
+      </nav>
+      <button class="nav-toggle" onclick="toggleNavMenu()" aria-label="Toggle menu">☰</button>
+      <div class="user-menu" id="userMenu"></div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="container">
+    <div class="dashboard-container">
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <h3 style="margin-bottom: 1rem;">Admin Menu</h3>
+        <ul class="sidebar-menu">
+          <li><a href="#" onclick="loadSection('home')" class="active">📊 Dashboard</a></li>
+          <li><a href="#" onclick="loadSection('tutorials')">📚 Tutorials</a></li>
+          <li><a href="#" onclick="loadSection('questions')">✍️ Questions</a></li>
+          <li><a href="#" onclick="loadSection('quizzes')">🎯 Quizzes</a></li>
+          <li><a href="#" onclick="loadSection('certificates')">🏆 Certificates</a></li>
+          <li><a href="#" onclick="handleLogout()" style="color: #dc2626;">🚪 Logout</a></li>
+        </ul>
+      </aside>
+
+      <!-- MAIN CONTENT AREA -->
+      <section class="main-content">
+        <!-- ALERT CONTAINER -->
+        <div id="alertContainer"></div>
+
+        <!-- HOME SECTION -->
+        <div id="homeSection" class="section" style="display: block;">
+          <div class="page-header">
+            <h1>Admin Dashboard</h1>
+            <p>Manage your teaching content and track student progress</p>
+          </div>
+
+          <div class="grid grid-4">
+            <div class="stat-card">
+              <div class="stat-number" id="tutorialsCount">0</div>
+              <div class="stat-label">Total Tutorials</div>
+            </div>
+            <div class="stat-card success">
+              <div class="stat-number" id="questionsCount">0</div>
+              <div class="stat-label">Total Questions</div>
+            </div>
+            <div class="stat-card warning">
+              <div class="stat-number" id="quizzesCount">0</div>
+              <div class="stat-label">Total Quizzes</div>
+            </div>
+            <div class="stat-card danger">
+              <div class="stat-number" id="certificatesCount">0</div>
+              <div class="stat-label">Certificates Issued</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TUTORIALS MANAGEMENT -->
+        <div id="tutorialsSection" class="section" style="display: none;">
+          <div class="page-header">
+            <h1>📚 Manage Tutorials</h1>
+            <p>Create, edit, and delete video tutorials</p>
+          </div>
+
+          <button class="btn btn-primary" onclick="showTutorialForm()">+ Add New Tutorial</button>
+
+          <div id="tutorialsTable" style="margin-top: 2rem;">
+            <!-- Tutorials will be loaded here -->
+            <p>Loading tutorials...</p>
+          </div>
+        </div>
+
+        <!-- QUESTIONS MANAGEMENT -->
+        <div id="questionsSection" class="section" style="display: none;">
+          <div class="page-header">
+            <h1>✍️ Manage Practice Questions</h1>
+            <p>Create, edit, and delete practice questions</p>
+          </div>
+
+          <button class="btn btn-primary" onclick="showQuestionForm()">+ Add New Question</button>
+
+          <div id="questionsTable" style="margin-top: 2rem;">
+            <!-- Questions will be loaded here -->
+            <p>Loading questions...</p>
+          </div>
+        </div>
+
+        <!-- QUIZZES MANAGEMENT -->
+        <div id="quizzesSection" class="section" style="display: none;">
+          <div class="page-header">
+            <h1>🎯 Manage Quizzes</h1>
+            <p>Create, edit, and delete quizzes</p>
+          </div>
+
+          <button class="btn btn-primary" onclick="showQuizForm()">+ Create New Quiz</button>
+
+          <div id="quizzesTable" style="margin-top: 2rem;">
+            <!-- Quizzes will be loaded here -->
+            <p>Loading quizzes...</p>
+          </div>
+        </div>
+
+        <!-- CERTIFICATES MANAGEMENT -->
+        <div id="certificatesSection" class="section" style="display: none;">
+          <div class="page-header">
+            <h1>🏆 Manage Certificates</h1>
+            <p>Issue and manage student certificates</p>
+          </div>
+
+          <button class="btn btn-primary" onclick="showCertificateForm()">+ Issue New Certificate</button>
+
+          <div id="certificatesTable" style="margin-top: 2rem;">
+            <!-- Certificates will be loaded here -->
+            <p>Loading certificates...</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- TUTORIAL FORM MODAL -->
+  <div id="tutorialFormModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="tutorialFormTitle">Add Tutorial</h2>
+        <button class="modal-close" onclick="closeTutorialForm()">×</button>
+      </div>
+      <form onsubmit="handleTutorialSubmit(event)" id="tutorialForm">
+        <div class="form-group">
+          <label>Title</label>
+          <input type="text" name="title" required>
+        </div>
+        <div class="form-group">
+          <label>Description</label>
+          <input type="text" name="description" required>
+        </div>
+        <div class="form-group">
+          <label>Category</label>
+          <select name="category" required>
+            <option value="">Select Category</option>
+            <option value="HTML">HTML</option>
+            <option value="CSS">CSS</option>
+            <option value="JavaScript">JavaScript</option>
+            <option value="React">React</option>
+            <option value="Node.js">Node.js</option>
+            <option value="MongoDB">MongoDB</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Video URL</label>
+          <input type="url" name="videoUrl" required>
+        </div>
+        <div class="form-group">
+          <label>Duration (minutes)</label>
+          <input type="number" name="duration">
+        </div>
+        <div class="form-group">
+          <label>Level</label>
+          <select name="level">
+            <option value="Beginner">Beginner</option>
+            <option value="Intermediate">Intermediate</option>
+            <option value="Advanced">Advanced</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Content Notes</label>
+          <textarea name="content"></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeTutorialForm()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Tutorial</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- QUESTION FORM MODAL -->
+  <div id="questionFormModal" class="modal">
+    <div class="modal-content" style="max-width: 700px;">
+      <div class="modal-header">
+        <h2>Add Question</h2>
+        <button class="modal-close" onclick="closeQuestionForm()">×</button>
+      </div>
+      <form onsubmit="handleQuestionSubmit(event)" id="questionForm">
+        <div class="form-group">
+          <label>Title</label>
+          <input type="text" name="title" required>
+        </div>
+        <div class="form-group">
+          <label>Description</label>
+          <input type="text" name="description" required>
+        </div>
+        <div class="form-group">
+          <label>Category</label>
+          <select name="category" required>
+            <option value="">Select Category</option>
+            <option value="HTML">HTML</option>
+            <option value="CSS">CSS</option>
+            <option value="JavaScript">JavaScript</option>
+            <option value="React">React</option>
+            <option value="Node.js">Node.js</option>
+            <option value="MongoDB">MongoDB</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Question</label>
+          <input type="text" name="question" required>
+        </div>
+        <div id="optionsContainer">
+          <!-- Options will be added dynamically -->
+        </div>
+        <button type="button" class="btn btn-secondary btn-small" onclick="addOption()">+ Add Option</button>
+        <div class="form-group">
+          <label>Correct Answer</label>
+          <input type="text" name="correctAnswer" required>
+        </div>
+        <div class="form-group">
+          <label>Explanation</label>
+          <textarea name="explanation"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Difficulty</label>
+          <select name="difficulty">
+            <option value="Easy">Easy</option>
+            <option value="Medium">Medium</option>
+            <option value="Hard">Hard</option>
+          </select>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeQuestionForm()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Question</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- QUIZ FORM MODAL -->
+  <div id="quizFormModal" class="modal">
+    <div class="modal-content" style="max-width: 900px;">
+      <div class="modal-header">
+        <h2>Create Quiz</h2>
+        <button class="modal-close" onclick="closeQuizForm()">×</button>
+      </div>
+      <form onsubmit="handleQuizSubmit(event)" id="quizForm">
+        <div class="form-group">
+          <label>Quiz Title</label>
+          <input type="text" name="title" required>
+        </div>
+        <div class="form-group">
+          <label>Category</label>
+          <select name="category" required>
+            <option value="">Select Category</option>
+            <option value="HTML">HTML</option>
+            <option value="CSS">CSS</option>
+            <option value="JavaScript">JavaScript</option>
+            <option value="React">React</option>
+            <option value="Node.js">Node.js</option>
+            <option value="MongoDB">MongoDB</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Passing Score (%)</label>
+            <input type="number" name="passingScore" value="60">
+          </div>
+          <div class="form-group">
+            <label>Duration (minutes)</label>
+            <input type="number" name="duration" value="60">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Existing Questions (IDs, comma-separated — optional)</label>
+          <input type="text" name="questionIds" placeholder="5f1a2b3c4d5e6f7g8h9i, ...">
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 1rem; margin: 1.5rem 0 1rem;">
+          <div style="flex: 1; height: 1px; background: #e2e8f0;"></div>
+          <span style="color: #64748b; font-size: 0.9rem;">OR write new questions below</span>
+          <div style="flex: 1; height: 1px; background: #e2e8f0;"></div>
+        </div>
+
+        <div id="quizQuestionsContainer">
+          <!-- Inline questions will be added dynamically -->
+        </div>
+        <button type="button" class="btn btn-secondary btn-small" onclick="addQuizQuestion()">+ Add Question</button>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeQuizForm()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Quiz</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- CERTIFICATE FORM MODAL -->
+  <div id="certificateFormModal" class="modal">
+    <div class="modal-content" style="max-width: 600px;">
+      <div class="modal-header">
+        <h2>Issue Certificate</h2>
+        <button class="modal-close" onclick="closeCertificateForm()">×</button>
+      </div>
+      <form onsubmit="handleCertificateSubmit(event)" id="certificateForm">
+        <div class="form-group">
+          <label>Student</label>
+          <select name="studentId" id="studentSelect" required>
+            <option value="">Select Student</option>
+            <!-- Students will be loaded here -->
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Course</label>
+          <input type="text" name="course" placeholder="e.g. JavaScript Fundamentals" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Score (%)</label>
+            <input type="number" name="score" min="0" max="100" step="0.01" placeholder="e.g. 85" required>
+          </div>
+          <div class="form-group">
+            <label>Validity (days)</label>
+            <input type="number" name="expiryDays" min="1" value="365" placeholder="e.g. 365">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeCertificateForm()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Issue Certificate</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/teacher-dashboard.js"></script>
+</body>
+</html>
